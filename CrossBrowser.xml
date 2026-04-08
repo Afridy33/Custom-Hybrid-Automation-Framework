@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite" thread-count="5" parallel="tests">
+    <test verbose="2" preserve-order="true"
+          name="chrome test">
+
+
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="chrome"/>
+
+
+        <classes>
+            <class name="testCases.TC001_AccountRegistrationTest" />
+            <class name="testCases.TC002_LoginTest" />
+            <class name="testCases.TC003_LoginDDT"/>
+
+        </classes>
+    </test>
+
+    <test verbose="2" preserve-order="true"
+          name="firefox test">
+
+
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="firefox"/>
+
+
+        <classes>
+            <class name="testCases.TC001_AccountRegistrationTest" />
+            <class name="testCases.TC002_LoginTest" />
+            <class name="testCases.TC003_LoginDDT"/>
+        </classes>
+    </test>
+
+
+    <test verbose="2" preserve-order="true"
+          name="edge test">
+
+
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="edge"/>
+
+
+        <classes>
+            <class name="testCases.TC001_AccountRegistrationTest" />
+            <class name="testCases.TC002_LoginTest" />
+            <class name="testCases.TC003_LoginDDT"/>
+        </classes>
+    </test>
+
+</suite>
