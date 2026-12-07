@@ -36,3 +36,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Test output ###
+reports/
+screenshots/
+logs/
+test-output/
+.idea/

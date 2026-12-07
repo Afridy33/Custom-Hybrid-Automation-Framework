@@ -62,7 +62,7 @@ public class XLUtility {
 		workbook=new XSSFWorkbook(fi);
 		sheet=workbook.getSheet(sheetName);
 		row=sheet.getRow(rownum);
-		cell=row.getCell(colnum);
+		cell=(row==null) ? null : row.getCell(colnum);
 		
 		DataFormatter formatter = new DataFormatter();
 		String data;
@@ -124,6 +124,7 @@ public class XLUtility {
 		style.setFillPattern(FillPatternType.SOLID_FOREGROUND); 
 				
 		cell.setCellStyle(style);
+		fo=new FileOutputStream(path);
 		workbook.write(fo);
 		workbook.close();
 		fi.close();
@@ -145,6 +146,7 @@ public class XLUtility {
 		style.setFillPattern(FillPatternType.SOLID_FOREGROUND);  
 		
 		cell.setCellStyle(style);		
+		fo=new FileOutputStream(path);
 		workbook.write(fo);
 		workbook.close();
 		fi.close();

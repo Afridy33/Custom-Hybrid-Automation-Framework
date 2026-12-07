@@ -9,27 +9,20 @@ import testBase.BaseClass;
 import utilities.DataProviders;
 
 /*
-Understanding the possible test cases:
-When the entry comes from the Excel sheet its gonna contain 3 columns
-email, password, valid/invalid
-so possible testcases for valid and invalid scenarios are:
+Data comes from TestData.xlsx / LoginTestData with 3 columns: email, password, Valid/Invalid
 
 Valid
     login success -> Testcase passed -> Logout
     login failure -> Testcase Failed
 
-InValid
+Invalid
     login success -> Testcase Failed -> Logout
     login failure -> Testcase passed
-
-Note: this is the cases for positive and negative cases.
-
 */
 
 public class TC003_LoginDDT extends BaseClass
 {
-
-    @Test(dataProvider="LoginData", dataProviderClass = DataProviders.class)
+    @Test(dataProvider = "LoginData", dataProviderClass = DataProviders.class, groups = {"login", "regression", "ddt"})
     public void verify_loginDDT(String email, String pwd, String result)
     {
         HomePage hp = new HomePage(driver);
@@ -37,39 +30,23 @@ public class TC003_LoginDDT extends BaseClass
         hp.clickLogin();
 
         LoginPage lp = new LoginPage(driver);
-        lp.setTxtEmailAddress(email);
-        lp.setTxtPassword(pwd);
-        lp.clickLogin();
+        lp.login(email, pwd);
 
         MyAccount ma = new MyAccount(driver);
-
         boolean loginSuccess = ma.isDisplayedMyAccount();
 
-        // equalsIgnoreCase is just an extension of equal
-        //Note: To compare two strings, equals method is used all the time.
-        if(result.equalsIgnoreCase("Valid"))
+        if (loginSuccess)
         {
-            if(loginSuccess)
-            {
-                ma.clkLogout();
-                Assert.assertTrue(true);
-            }
-            else
-            {
-                Assert.fail();
-            }
+            ma.clkLogout();
+        }
+
+        if (result.equalsIgnoreCase("Valid"))
+        {
+            Assert.assertTrue(loginSuccess, "Valid credentials should log in: " + email);
         }
         else
         {
-            if(loginSuccess)
-            {
-                ma.clkLogout();
-                Assert.fail();
-            }
-            else
-            {
-                Assert.assertTrue(true);
-            }
+            Assert.assertFalse(loginSuccess, "Invalid credentials should NOT log in: " + email);
         }
     }
 }
