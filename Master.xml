@@ -1,18 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="All Test Suite">
-    <test verbose="2" preserve-order="true"
-          name="C:/Users/G-SAH/Desktop/InterviewPreparation/CodingPreparation/HybridFramework/src/test/java/testCases">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Full regression on ONE browser. Browser comes from config.properties (browser=...) or -Dbrowser=firefox -->
+<suite name="Master Suite">
+    <listeners>
+        <listener class-name="utilities.ExtentReportManager"/>
+    </listeners>
 
-
-        <parameter name="os" value="windows"/>
-        <parameter name="browser" value="chrome"/>
-
-
+    <test name="Module 1 - Login and Register" preserve-order="true">
         <classes>
-            <!-- class name="testCases.TC001_AccountRegistrationTest" /> -->
-            <!--class name="testCases.TC002_LoginTest" /> -->
+            <class name="testCases.TC001_AccountRegistrationTest"/>
+            <class name="testCases.TC002_LoginTest"/>
             <class name="testCases.TC003_LoginDDT"/>
+        </classes>
+    </test>
+
+    <test name="Module 2 - Search and Product" preserve-order="true">
+        <classes>
+            <class name="testCases.TC004_SearchTest"/>
+            <class name="testCases.TC005_ProductTest"/>
+        </classes>
+    </test>
+
+    <test name="Module 3 - Cart and Checkout" preserve-order="true">
+        <classes>
+            <class name="testCases.TC006_ShoppingCartTest"/>
+            <class name="testCases.TC007_CheckoutTest"/>
+        </classes>
+    </test>
+
+    <test name="Module 4 - Account and Wishlist" preserve-order="true">
+        <classes>
+            <class name="testCases.TC008_MyAccountTest"/>
+            <class name="testCases.TC009_WishListTest"/>
         </classes>
     </test>
 </suite>

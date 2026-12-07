@@ -1,51 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="All Test Suite" thread-count="5" parallel="tests">
-    <test verbose="2" preserve-order="true"
-          name="chrome test">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Same 4 modules on Chrome, Firefox and Edge in parallel. Browser per <test> overrides config.properties. -->
+<suite name="Cross Browser Suite" parallel="tests" thread-count="3">
+    <listeners>
+        <listener class-name="utilities.ExtentReportManager"/>
+    </listeners>
 
-
+    <test name="Chrome - all modules" preserve-order="true">
         <parameter name="os" value="windows"/>
         <parameter name="browser" value="chrome"/>
-
-
         <classes>
-            <class name="testCases.TC001_AccountRegistrationTest" />
-            <class name="testCases.TC002_LoginTest" />
+            <class name="testCases.TC001_AccountRegistrationTest"/>
+            <class name="testCases.TC002_LoginTest"/>
             <class name="testCases.TC003_LoginDDT"/>
-
+            <class name="testCases.TC004_SearchTest"/>
+            <class name="testCases.TC005_ProductTest"/>
+            <class name="testCases.TC006_ShoppingCartTest"/>
+            <class name="testCases.TC007_CheckoutTest"/>
+            <class name="testCases.TC008_MyAccountTest"/>
+            <class name="testCases.TC009_WishListTest"/>
         </classes>
     </test>
 
-    <test verbose="2" preserve-order="true"
-          name="firefox test">
-
-
+    <test name="Firefox - all modules" preserve-order="true">
         <parameter name="os" value="windows"/>
         <parameter name="browser" value="firefox"/>
-
-
         <classes>
-            <class name="testCases.TC001_AccountRegistrationTest" />
-            <class name="testCases.TC002_LoginTest" />
+            <class name="testCases.TC001_AccountRegistrationTest"/>
+            <class name="testCases.TC002_LoginTest"/>
             <class name="testCases.TC003_LoginDDT"/>
+            <class name="testCases.TC004_SearchTest"/>
+            <class name="testCases.TC005_ProductTest"/>
+            <class name="testCases.TC006_ShoppingCartTest"/>
+            <class name="testCases.TC007_CheckoutTest"/>
+            <class name="testCases.TC008_MyAccountTest"/>
+            <class name="testCases.TC009_WishListTest"/>
         </classes>
     </test>
 
-
-    <test verbose="2" preserve-order="true"
-          name="edge test">
-
-
+    <test name="Edge - all modules" preserve-order="true">
         <parameter name="os" value="windows"/>
         <parameter name="browser" value="edge"/>
-
-
         <classes>
-            <class name="testCases.TC001_AccountRegistrationTest" />
-            <class name="testCases.TC002_LoginTest" />
+            <class name="testCases.TC001_AccountRegistrationTest"/>
+            <class name="testCases.TC002_LoginTest"/>
             <class name="testCases.TC003_LoginDDT"/>
+            <class name="testCases.TC004_SearchTest"/>
+            <class name="testCases.TC005_ProductTest"/>
+            <class name="testCases.TC006_ShoppingCartTest"/>
+            <class name="testCases.TC007_CheckoutTest"/>
+            <class name="testCases.TC008_MyAccountTest"/>
+            <class name="testCases.TC009_WishListTest"/>
         </classes>
     </test>
-
 </suite>

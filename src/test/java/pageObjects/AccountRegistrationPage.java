@@ -1,39 +1,37 @@
 package pageObjects;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.security.PublicKey;
-
-
-
 public class AccountRegistrationPage extends BasePage
 {
-
-
     public AccountRegistrationPage(WebDriver driver)
     {
         super(driver);
     }
 
-    @FindBy(xpath="//input[@id='input-firstname']")
+    @FindBy(id = "input-firstname")
     WebElement txtFirstName;
 
-    @FindBy(xpath = "//input[@id='input-lastname']")
+    @FindBy(id = "input-lastname")
     WebElement txtLastName;
 
-    @FindBy(xpath = "//input[@id='input-email']")
+    @FindBy(id = "input-email")
     WebElement txtEmail;
 
-    @FindBy(xpath = "//input[@id='input-telephone']")
+    @FindBy(id = "input-telephone")
     WebElement txtTelephone;
 
-    @FindBy(xpath = "//input[@id='input-password']")
+    @FindBy(id = "input-password")
     WebElement txtPassword;
 
-    @FindBy(xpath = "//input[@id='input-confirm']")
+    @FindBy(id = "input-confirm")
     WebElement txtConfirmPassword;
+
+    @FindBy(xpath = "//input[@name='newsletter'][@value='1']")
+    WebElement rdNewsletterYes;
 
     @FindBy(xpath = "//input[@name='agree']")
     WebElement cbAgree;
@@ -44,57 +42,99 @@ public class AccountRegistrationPage extends BasePage
     @FindBy(xpath = "//h1[normalize-space()='Your Account Has Been Created!']")
     WebElement AccCreatedMsg;
 
+    @FindBy(xpath = "//div[@id='content']//p/a[normalize-space()='login page']")
+    WebElement lnkLoginPage;
 
     public void setTxtFirstName(String fName)
     {
-        txtFirstName.sendKeys(fName);
+        type(txtFirstName, fName);
     }
 
     public void setTxtLastName(String lName)
     {
-        txtLastName.sendKeys(lName);
+        type(txtLastName, lName);
     }
 
     public void setTxtEmail(String email)
     {
-        txtEmail.sendKeys(email);
+        type(txtEmail, email);
     }
 
     public void setTxtTelephone(String telephone)
     {
-        txtTelephone.sendKeys(telephone);
+        type(txtTelephone, telephone);
     }
 
     public void setTxtPassword(String pwd)
     {
-        txtPassword.sendKeys(pwd);
+        type(txtPassword, pwd);
     }
 
     public void setTxtConfirmPassword(String pwd)
     {
-        txtConfirmPassword.sendKeys(pwd);
+        type(txtConfirmPassword, pwd);
+    }
+
+    public void selectNewsletterYes()
+    {
+        click(rdNewsletterYes);
     }
 
     public void setCbAgree()
     {
-        cbAgree.click();
+        click(cbAgree);
     }
 
     public void setLkContinue()
     {
-        lkContinue.click();
+        click(lkContinue);
+    }
+
+    /** Fills the whole form and submits it. */
+    public void register(String fName, String lName, String email, String phone, String pwd, String confirm, boolean agree)
+    {
+        setTxtFirstName(fName);
+        setTxtLastName(lName);
+        setTxtEmail(email);
+        setTxtTelephone(phone);
+        setTxtPassword(pwd);
+        setTxtConfirmPassword(confirm);
+        if (agree)
+        {
+            setCbAgree();
+        }
+        setLkContinue();
     }
 
     public String getConfirmationMsg()
     {
-        try {
-            return (AccCreatedMsg.getText());
-        } catch (Exception e)
+        try
         {
-            return (e.getMessage());
+            return AccCreatedMsg.getText();
         }
-
+        catch (Exception e)
+        {
+            return e.getMessage();
+        }
     }
 
+    /**
+     * Inline validation message under a field.
+     * @param field one of: firstname, lastname, email, telephone, password, confirm
+     */
+    public String getFieldError(String field)
+    {
+        return waitForText(By.xpath("//input[@id='input-" + field + "']/following-sibling::div[contains(@class,'text-danger')]"));
+    }
 
+    /** Top-of-page warning (privacy policy, email already registered). */
+    public String getWarningMessage()
+    {
+        return waitForText(By.xpath("//div[contains(@class,'alert-danger')]"));
+    }
+
+    public void clickLoginPageLink()
+    {
+        click(lnkLoginPage);
+    }
 }
